@@ -1,9 +1,10 @@
 import { profile } from "../data/profile";
+import Reveal from "./Reveal";
 
 export default function Contact() {
   return (
     <section id="contato" className="section section-alt">
-      <div className="container contact-inner">
+      <Reveal as="div" className="container contact-inner">
         <p className="eyebrow">Vamos conversar</p>
         <h2>Tem um projeto em mente?</h2>
         <p className="section-lead">
@@ -21,7 +22,7 @@ export default function Contact() {
             {profile.whatsappDisplay}
           </a>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }

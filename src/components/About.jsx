@@ -1,8 +1,25 @@
+import Reveal from "./Reveal";
+
+const CARDS = [
+  {
+    title: "Full stack",
+    text: "Front-end, back-end e banco de dados sob o mesmo teto.",
+  },
+  {
+    title: "IA aplicada",
+    text: "Uso de modelos de IA para automatizar tarefas e gerar valor real.",
+  },
+  {
+    title: "Foco em resultado",
+    text: "Cada entrega pensada para gerar contato, venda ou eficiência.",
+  },
+];
+
 export default function About() {
   return (
     <section id="sobre" className="section">
       <div className="container about-grid">
-        <div>
+        <Reveal>
           <p className="eyebrow">Sobre mim</p>
           <h2>Da ideia ao produto no ar</h2>
           <p className="section-lead">
@@ -12,21 +29,15 @@ export default function About() {
             entrega. Já desenvolvi desde plataformas SaaS completas com IA
             integrada até landing pages de conversão para negócios locais.
           </p>
-        </div>
+        </Reveal>
 
         <div className="about-cards">
-          <div className="about-card">
-            <h4>Full stack</h4>
-            <p>Front-end, back-end e banco de dados sob o mesmo teto.</p>
-          </div>
-          <div className="about-card">
-            <h4>IA aplicada</h4>
-            <p>Uso de modelos de IA para automatizar tarefas e gerar valor real.</p>
-          </div>
-          <div className="about-card">
-            <h4>Foco em resultado</h4>
-            <p>Cada entrega pensada para gerar contato, venda ou eficiência.</p>
-          </div>
+          {CARDS.map((card, i) => (
+            <Reveal as="div" key={card.title} delay={i * 100} className="about-card">
+              <h4>{card.title}</h4>
+              <p>{card.text}</p>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

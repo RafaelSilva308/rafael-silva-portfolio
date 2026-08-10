@@ -1,12 +1,15 @@
 import { CATEGORIES } from "../data/projects";
+import { useReveal } from "../hooks/useReveal";
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, delay = 0 }) {
   const category = CATEGORIES[project.category];
+  const reveal = useReveal({ delay });
 
   return (
     <article
-      className={`project-card ${project.featured ? "is-featured" : ""}`}
-      style={{ "--accent": category.color }}
+      ref={reveal.ref}
+      className={`project-card ${project.featured ? "is-featured" : ""} ${reveal.className}`}
+      style={{ "--accent": category.color, ...reveal.style }}
     >
       <div className="project-card-top">
         <span className="project-tag">{category.label}</span>
