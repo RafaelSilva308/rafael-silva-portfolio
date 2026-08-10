@@ -1,5 +1,6 @@
-import { profile } from "../data/profile";
+import { profile, services } from "../data/profile";
 import { projects } from "../data/projects";
+import RoleRotator from "./RoleRotator";
 
 export default function Hero() {
   const projectCount = projects.length;
@@ -7,6 +8,15 @@ export default function Hero() {
   return (
     <section id="top" className="hero">
       <div className="hero-glow" aria-hidden="true" />
+      <div className="hero-blobs" aria-hidden="true">
+        <span className="blob blob-1" />
+        <span className="blob blob-2" />
+        <span className="blob blob-3" />
+      </div>
+      <div className="hero-watermark" aria-hidden="true">
+        <span className="hero-watermark-line hero-watermark-fill">Código que</span>
+        <span className="hero-watermark-line hero-watermark-stroke">Converte</span>
+      </div>
       <div className="container hero-inner">
         <p className="eyebrow">Desenvolvimento web sob demanda</p>
         <h1>
@@ -18,6 +28,10 @@ export default function Hero() {
           plataformas SaaS, sistemas internos e páginas de conversão para
           negócios que precisam de presença digital de verdade — do banco de
           dados ao design final.
+        </p>
+        <p className="hero-role">
+          <span>Especialista em</span>{" "}
+          <RoleRotator words={services.map((s) => s.title)} />
         </p>
 
         <div className="hero-actions">

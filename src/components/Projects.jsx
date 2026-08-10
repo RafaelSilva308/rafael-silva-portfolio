@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { CATEGORIES, projects } from "../data/projects";
 import ProjectCard from "./ProjectCard";
+import Reveal from "./Reveal";
 
 const activeCategories = new Set(projects.map((p) => p.category));
 const FILTERS = [
@@ -21,14 +22,14 @@ export default function Projects() {
   return (
     <section id="projetos" className="section section-alt">
       <div className="container">
-        <div className="section-head">
+        <Reveal className="section-head">
           <p className="eyebrow">Portfólio</p>
           <h2>Projetos</h2>
           <p className="section-lead">
             Uma seleção de sistemas e landing pages que desenvolvi e coloquei
             no ar.
           </p>
-        </div>
+        </Reveal>
 
         <div className="filters" role="tablist">
           {FILTERS.map((f) => (
@@ -45,8 +46,8 @@ export default function Projects() {
         </div>
 
         <div className="projects-grid">
-          {visible.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+          {visible.map((project, i) => (
+            <ProjectCard key={project.id} project={project} delay={(i % 4) * 90} />
           ))}
         </div>
       </div>
