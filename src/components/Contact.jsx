@@ -1,9 +1,10 @@
 import { profile } from "../data/profile";
 import Reveal from "./Reveal";
+import DragSticker from "./DragSticker";
 
 export default function Contact() {
   return (
-    <section id="contato" className="section section-alt">
+    <section id="contato" className="section section-alt contact-section">
       <Reveal as="div" className="container contact-inner">
         <p className="eyebrow">Vamos conversar</p>
         <h2>Tem um projeto em mente?</h2>
@@ -23,6 +24,8 @@ export default function Contact() {
           </a>
         </div>
       </Reveal>
+
+      <DragSticker />
     </section>
   );
 }

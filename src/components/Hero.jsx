@@ -1,13 +1,20 @@
 import { profile, services } from "../data/profile";
 import { projects } from "../data/projects";
 import RoleRotator from "./RoleRotator";
+import { useCountUp } from "../hooks/useCountUp";
+import { useParallax } from "../hooks/useParallax";
 
 export default function Hero() {
   const projectCount = projects.length;
 
+  const projectsStat = useCountUp(projectCount, { duration: 1200 });
+  const frentesStat = useCountUp(3, { duration: 1200 });
+  const codeStat = useCountUp(100, { duration: 1200, suffix: "%" });
+  const glowRef = useParallax({ intensity: 18 });
+
   return (
     <section id="top" className="hero">
-      <div className="hero-glow" aria-hidden="true" />
+      <div ref={glowRef} className="hero-glow" aria-hidden="true" />
       <div className="hero-blobs" aria-hidden="true">
         <span className="blob blob-1" />
         <span className="blob blob-2" />
@@ -18,6 +25,11 @@ export default function Hero() {
         <span className="hero-watermark-line hero-watermark-stroke">Converte</span>
       </div>
       <div className="container hero-inner">
+        <span className="availability-badge">
+          <span className="availability-dot" aria-hidden="true" />
+          Disponível para novos projetos
+        </span>
+
         <p className="eyebrow">Desenvolvimento web sob demanda</p>
         <h1>
           Sistemas e landing pages que colocam
@@ -50,15 +62,15 @@ export default function Hero() {
 
         <div className="hero-stats">
           <div>
-            <strong>{projectCount}</strong>
+            <strong ref={projectsStat.ref}>{projectsStat.display}</strong>
             <span>projetos entregues</span>
           </div>
           <div>
-            <strong>3</strong>
+            <strong ref={frentesStat.ref}>{frentesStat.display}</strong>
             <span>frentes de atuação</span>
           </div>
           <div>
-            <strong>100%</strong>
+            <strong ref={codeStat.ref}>{codeStat.display}</strong>
             <span>código aberto no GitHub</span>
           </div>
         </div>

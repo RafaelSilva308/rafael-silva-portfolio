@@ -6,10 +6,12 @@ import Projects from "./components/Projects";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import IntroCurtain from "./components/IntroCurtain";
 
 export default function App() {
   return (
     <>
+      <IntroCurtain />
       <Header />
       <main>
         <Hero />
