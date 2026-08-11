@@ -1,5 +1,6 @@
 import { services } from "../data/profile";
 import Reveal from "./Reveal";
+import { meshPair } from "../utils/meshColor";
 
 export default function Services() {
   return (
@@ -20,9 +21,10 @@ export default function Services() {
               as="article"
               key={service.id}
               delay={i * 100}
-              className="service-card"
-              style={{ "--accent": service.color }}
+              className="service-card mesh-card"
+              style={{ "--accent": service.color, "--accent-b": meshPair(service.color) }}
             >
+              <span className="mesh-card-index">{String(i + 1).padStart(2, "0")}</span>
               <div className="service-icon" />
               <h3>{service.title}</h3>
               <p>{service.description}</p>

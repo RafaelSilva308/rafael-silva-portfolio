@@ -1,16 +1,22 @@
 import { CATEGORIES } from "../data/projects";
 import { useReveal } from "../hooks/useReveal";
+import { meshPair } from "../utils/meshColor";
 
-export default function ProjectCard({ project, delay = 0 }) {
+export default function ProjectCard({ project, index = 0, delay = 0 }) {
   const category = CATEGORIES[project.category];
   const reveal = useReveal({ delay });
 
   return (
     <article
       ref={reveal.ref}
-      className={`project-card ${project.featured ? "is-featured" : ""} ${reveal.className}`}
-      style={{ "--accent": category.color, ...reveal.style }}
+      className={`project-card mesh-card ${project.featured ? "is-featured" : ""} ${reveal.className}`}
+      style={{
+        "--accent": category.color,
+        "--accent-b": meshPair(category.color),
+        ...reveal.style,
+      }}
     >
+      <span className="mesh-card-index">{String(index + 1).padStart(2, "0")}</span>
       <div className="project-card-top">
         <span className="project-tag">{category.label}</span>
         {project.featured && <span className="project-featured">Destaque</span>}

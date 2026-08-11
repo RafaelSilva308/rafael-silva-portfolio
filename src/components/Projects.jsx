@@ -47,7 +47,7 @@ export default function Projects() {
 
         <div className="projects-grid">
           {visible.map((project, i) => (
-            <ProjectCard key={project.id} project={project} delay={(i % 4) * 90} />
+            <ProjectCard key={project.id} project={project} index={i} delay={(i % 4) * 90} />
           ))}
         </div>
       </div>

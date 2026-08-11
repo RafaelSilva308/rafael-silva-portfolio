@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-export function useParallax({ intensity = 20 } = {}) {
+export function useParallax({ intensity = 20, center = true } = {}) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -22,7 +22,9 @@ export function useParallax({ intensity = 20 } = {}) {
 
       if (frameId) return;
       frameId = requestAnimationFrame(() => {
-        node.style.transform = `translate(calc(-50% + ${x.toFixed(2)}px), ${y.toFixed(2)}px)`;
+        node.style.transform = center
+          ? `translate(calc(-50% + ${x.toFixed(2)}px), ${y.toFixed(2)}px)`
+          : `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
         frameId = null;
       });
     };
@@ -33,7 +35,7 @@ export function useParallax({ intensity = 20 } = {}) {
       window.removeEventListener("pointermove", onPointerMove);
       if (frameId) cancelAnimationFrame(frameId);
     };
-  }, [intensity]);
+  }, [intensity, center]);
 
   return ref;
 }

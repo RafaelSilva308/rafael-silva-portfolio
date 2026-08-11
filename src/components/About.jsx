@@ -1,4 +1,7 @@
 import Reveal from "./Reveal";
+import { meshPair } from "../utils/meshColor";
+
+const ACCENTS = ["#818cf8", "#22d3ee", "#fb923c"];
 
 const CARDS = [
   {
@@ -32,12 +35,22 @@ export default function About() {
         </Reveal>
 
         <div className="about-cards">
-          {CARDS.map((card, i) => (
-            <Reveal as="div" key={card.title} delay={i * 100} className="about-card">
-              <h4>{card.title}</h4>
-              <p>{card.text}</p>
-            </Reveal>
-          ))}
+          {CARDS.map((card, i) => {
+            const accent = ACCENTS[i % ACCENTS.length];
+            return (
+              <Reveal
+                as="div"
+                key={card.title}
+                delay={i * 100}
+                className="about-card mesh-card"
+                style={{ "--accent": accent, "--accent-b": meshPair(accent) }}
+              >
+                <span className="mesh-card-index">{String(i + 1).padStart(2, "0")}</span>
+                <h4>{card.title}</h4>
+                <p>{card.text}</p>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

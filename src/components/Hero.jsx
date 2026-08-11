@@ -4,6 +4,9 @@ import RoleRotator from "./RoleRotator";
 import { useCountUp } from "../hooks/useCountUp";
 import { useParallax } from "../hooks/useParallax";
 
+const [firstName, ...restName] = profile.name.split(" ");
+const lastName = restName.join(" ");
+
 export default function Hero() {
   const projectCount = projects.length;
 
@@ -11,6 +14,7 @@ export default function Hero() {
   const frentesStat = useCountUp(3, { duration: 1200 });
   const codeStat = useCountUp(100, { duration: 1200, suffix: "%" });
   const glowRef = useParallax({ intensity: 18 });
+  const watermarkRef = useParallax({ intensity: 10, center: false });
 
   return (
     <section id="top" className="hero">
@@ -20,9 +24,9 @@ export default function Hero() {
         <span className="blob blob-2" />
         <span className="blob blob-3" />
       </div>
-      <div className="hero-watermark" aria-hidden="true">
-        <span className="hero-watermark-line hero-watermark-fill">Código que</span>
-        <span className="hero-watermark-line hero-watermark-stroke">Converte</span>
+      <div ref={watermarkRef} className="hero-watermark" aria-hidden="true">
+        <span className="hero-watermark-line hero-watermark-fill">{firstName}</span>
+        <span className="hero-watermark-line hero-watermark-stroke">{lastName}</span>
       </div>
       <div className="container hero-inner">
         <span className="availability-badge">
