@@ -672,6 +672,51 @@ h1, h2, h3, h4 {
   font-size: 1.05rem;
 }
 
+/* Scroll-driven image sequence */
+.scroll-sequence {
+  position: relative;
+  height: 200vh;
+  background: var(--bg-elevated);
+}
+
+.scroll-sequence-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  /* svh evita o "pulo" quando a barra do navegador mobile some */
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.scroll-sequence-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scroll-sequence-overlay {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 96px 24px 64px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(7, 7, 11, 0.9) 0%, rgba(7, 7, 11, 0.5) 55%, transparent 100%);
+}
+
+.scroll-sequence-overlay .eyebrow {
+  color: var(--accent-2);
+}
+
+.scroll-sequence-overlay h2 {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+}
+
 /* Services */
 .services-grid {
   display: grid;
@@ -1100,11 +1145,31 @@ h1, h2, h3, h4 {
   .section {
     padding: 64px 0;
   }
+
+  .scroll-sequence {
+    height: 170vh;
+  }
+
+  .scroll-sequence-overlay {
+    padding: 72px 20px 48px;
+  }
 }
 
 @media (max-width: 480px) {
   .container {
     padding: 0 20px;
+  }
+
+  .scroll-sequence {
+    height: 150vh;
+  }
+
+  .scroll-sequence-overlay {
+    padding: 64px 20px 40px;
+  }
+
+  .scroll-sequence-overlay h2 {
+    font-size: 1.5rem;
   }
 
   .hero {
