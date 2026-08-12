@@ -25,3 +25,6 @@ dist-ssr
 
 # Local tooling
 .claude/
+
+# Fonte das imagens da sequência; as usadas ficam em public/images/sequence/
+fotos/
