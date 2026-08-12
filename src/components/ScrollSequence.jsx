@@ -24,9 +24,10 @@ export default function ScrollSequence() {
       return img;
     });
 
-    let lastProgress = -1;
-    let ticking = false;
     let cancelled = false;
+    let rafId = null;
+    let targetProgress = 0;
+    let displayedProgress = 0;
 
     const syncCanvasSize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -94,23 +95,38 @@ export default function ScrollSequence() {
       return Math.min(Math.max(travelled / scrollable, 0), 1);
     };
 
-    const update = () => {
-      ticking = false;
-      const progress = readProgress();
-      if (Math.abs(progress - lastProgress) < 0.001) return;
-      lastProgress = progress;
-      render(progress);
+    // O scroll chega em saltos grandes e desiguais (notch de mouse, flick de
+    // trackpad) — desenhar direto no valor lido faz o frame "pular" em vez de
+    // deslizar. Em vez disso, o loop persegue o alvo suavemente a cada rAF,
+    // e o resultado desliza mesmo quando o input de scroll é abrupto.
+    const EASE = 0.18;
+
+    const tick = () => {
+      const diff = targetProgress - displayedProgress;
+      if (Math.abs(diff) < 0.0008) {
+        displayedProgress = targetProgress;
+        render(displayedProgress);
+        rafId = null;
+        return;
+      }
+      displayedProgress += diff * EASE;
+      render(displayedProgress);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    const requestTick = () => {
+      if (rafId === null) rafId = requestAnimationFrame(tick);
     };
 
     const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(update);
+      targetProgress = readProgress();
+      requestTick();
     };
 
     const onResize = () => {
-      lastProgress = -1;
-      onScroll();
+      targetProgress = readProgress();
+      displayedProgress = targetProgress;
+      render(displayedProgress);
     };
 
     // O canvas pode mudar de tamanho sem disparar "resize" da window
@@ -133,13 +149,16 @@ export default function ScrollSequence() {
       )
     ).then(() => {
       if (cancelled) return;
-      update();
+      targetProgress = readProgress();
+      displayedProgress = targetProgress;
+      render(displayedProgress);
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onResize);
     });
 
     return () => {
       cancelled = true;
+      if (rafId !== null) cancelAnimationFrame(rafId);
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
