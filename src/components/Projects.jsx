@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CATEGORIES, projects } from "../data/projects";
 import { meshPair } from "../utils/meshColor";
+import { useSpring } from "../hooks/useSpring";
 
 const ENTRY_LINE_DELAY = 500;
 const ENTRY_CIRCLE_DELAY = 500 + 1700;
@@ -101,6 +102,7 @@ export default function Projects() {
   const [stage, setStage] = useState({ width: 0, height: 0 });
   const [isMobile, setIsMobile] = useState(false);
   const [parallax, setParallax] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   const virtualScrollRef = useRef(0);
   const rafRef = useRef(null);
@@ -114,6 +116,7 @@ export default function Projects() {
     if (!el) return undefined;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setReducedMotion(true);
       setPhase("circle");
       setEntryDone(true);
       return undefined;
@@ -257,11 +260,25 @@ export default function Projects() {
     };
   }, [entryDone]);
 
-  const morphT = Math.min(Math.max(virtualScroll / MORPH_END, 0), 1);
-  const revolveT = Math.min(
+  const rawMorphT = Math.min(Math.max(virtualScroll / MORPH_END, 0), 1);
+  const rawRevolveT = Math.min(
     Math.max((virtualScroll - MORPH_END) / (MAX_VIRTUAL_SCROLL - MORPH_END), 0),
     1
   );
+
+  // Spring-smoothed so bursty wheel/touch input reads as one fluid motion
+  // instead of snapping straight to each raw scroll sample.
+  const morphT = useSpring(rawMorphT, { stiffness: 110, damping: 20, disabled: reducedMotion });
+  const revolveT = useSpring(rawRevolveT, {
+    stiffness: 110,
+    damping: 20,
+    disabled: reducedMotion,
+  });
+  const smoothParallax = useSpring(parallax, {
+    stiffness: 55,
+    damping: 14,
+    disabled: reducedMotion,
+  });
 
   const cardSize = isMobile ? CARD_SIZE.mobile : CARD_SIZE.desktop;
 
@@ -286,7 +303,7 @@ export default function Projects() {
       <div className="projects-gallery-stage" ref={stageRef}>
         <div
           className="projects-gallery-cards"
-          style={{ transform: `translate3d(${parallax}px, 0, 0)` }}
+          style={{ transform: `translate3d(${smoothParallax}px, 0, 0)` }}
         >
           {projects.map((project, i) => {
             const t = cardTransforms[i];
